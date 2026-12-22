@@ -6,20 +6,23 @@ An interactive web application simulating a simplified petroleum refinery crude 
 
 ## Project Overview
 
-This project models the atmospheric distillation of crude oil into major product cuts such as Naphtha, Kerosene, Diesel, and Residue. Users can adjust the molar composition of typical crude components and instantly see the resulting product flow rates, average boiling points, and estimated heat duty required for vaporization.
+This project models how a six-component feed separates into Naphtha, Kerosene, Diesel and Residue at atmospheric pressure. Users can change the feed and the draw temperatures, then see the product flows, what each product contains, and the heat needed to vaporize the feed.
 
-The application aims to provide a hands-on tool for chemical engineering students and professionals to understand the basics of refinery distillation through an accessible and interactive interface.
+It is a simplified learning tool, not a full column design.
 
 ---
 
 ## Features
 
-- **Interactive Feed Composition:** Adjust molar fractions of key hydrocarbons (n-hexane, n-octane, n-decane, benzene, toluene) via sliders.
-- **Product Flow Calculation:** Calculates molar and mass flow rates for refinery product cuts.
-- **Average Property Estimation:** Determines average boiling points for each product cut.
-- **Heat Duty Estimation:** Estimates total energy required to vaporize the feed stream.
-- **Visual Product Distribution:** Bar chart visualization of product molar fractions.
-- **CSV Export:** Download simulation results for offline analysis or reporting.
+- **Feed inputs:** flow rate, temperature, and mole fractions of n-hexane, benzene, toluene, n-octane, n-decane and n-hexadecane.
+- **Two separation methods:**
+  - *Vapour-liquid equilibrium:* Raoult's law with Antoine vapour pressures, solved with the Rachford-Rice equation in three cooling steps.
+  - *Simple boiling-point cut:* each component goes entirely into one product.
+- **Product summary:** molar and mass flow, average boiling point and average carbon number.
+- **Component split:** the percentage of each component that ends up in each product.
+- **Heat duty estimate** for vaporizing the feed.
+- **Stacked bar chart** of what each product contains.
+- **CSV export** of the product summary and component split.
 
 ---
 
@@ -50,18 +53,30 @@ The application aims to provide a hands-on tool for chemical engineering student
 
 ## Usage
 
-- Use the sliders to set molar fractions of each component in the crude feed.
-- View updated product flow tables, heat duty, and product distribution chart.
-- Click the **Export Results to CSV** button to download simulation data.
+1. Set the feed flow, temperature and mole fractions in the sidebar.
+2. Choose a separation method. For the equilibrium method, set the three draw temperatures from hottest to coolest.
+3. Compare the products, then download the results as CSV files.
+
+---
+
+## Assumptions
+
+- Pressure is constant at 1 atm, and mixtures are ideal.
+- The equilibrium method is a series of single flash steps with no trays or reflux, so its cuts overlap more than they would in a real column.
+- The Antoine equation is extrapolated outside its fitted temperature range for some components.
+- Liquid heat capacities are constant.
+
+## Data Sources
+
+Property data and Antoine constants are from the [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/). The n-hexadecane heat of vaporization at its boiling point is an estimate, adjusted from the NIST value at 520 K with the Watson correlation.
 
 ---
 
 ## Future Enhancements
 
-- Incorporate vapor-liquid equilibrium (VLE) calculations for more accurate separation modeling.
-- Add temperature and pressure profile simulation inside the distillation column.
-- Expand component list and refine physical property databases.
-- Deploy as a public web app for wider accessibility.
+- Add trays and reflux for sharper separation.
+- Add a pressure input.
+- Compare two feeds side by side.
 
 ---
 
