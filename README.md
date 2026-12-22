@@ -28,14 +28,14 @@ The application aims to provide a hands-on tool for chemical engineering student
 1. Clone the repository:
 
     ```bash
-    git clone https://github.com/yourusername/crude-distillation-simulator.git
-    cd crude-distillation-simulator
+    git clone https://github.com/KAUNG-KMK/Crude-distillation-stimulator-.git
+    cd Crude-distillation-stimulator-
     ```
 
 2. Install dependencies:
 
     ```bash
-    pip install streamlit pandas matplotlib
+    pip install -r requirements.txt
     ```
 
 3. Run the app:
